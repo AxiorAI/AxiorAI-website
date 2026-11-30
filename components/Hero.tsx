@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { categories } from "@/data/projects";
 import { MagneticButton } from "./MagneticButton";
+import { HeroVideo } from "./HeroVideo";
 import { NeuralField } from "./NeuralField";
 
 const domains = categories.filter((c) => c !== "All");
@@ -26,7 +27,8 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
 
       <div className="shell relative flex min-h-[100svh] flex-col justify-between pb-10 pt-36">
-        <div className="max-w-4xl">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+        <div>
           <h1 className="font-display text-[clamp(2.4rem,5.2vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-tightest">
             <Line delay={0.15}>
               <span className="block">Intelligent</span>
@@ -62,6 +64,9 @@ export function Hero() {
               Start a project
             </MagneticButton>
           </motion.div>
+        </div>
+
+          <HeroVideo />
         </div>
 
         {/* bottom rail */}
