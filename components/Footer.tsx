@@ -1,3 +1,5 @@
+import { withBase } from "@/lib/basePath";
+
 const columns = [
   {
     heading: "Navigate",
@@ -20,12 +22,15 @@ export function Footer() {
     <footer className="bg-paper">
       {/* Oversized wordmark band */}
       <div className="shell border-t-2 border-ink pt-10">
-        <a
-          href="#top"
-          className="font-sans text-[clamp(3rem,14vw,12rem)] font-extrabold leading-none tracking-[-0.045em] text-ink"
-        >
-          Axior
-          <span className="text-accent">AI</span>
+        <a href="#top" aria-label="AxiorAI — back to top" className="block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={withBase("/brand/axiorai-logotype.svg")}
+            alt="AxiorAI"
+            width={554}
+            height={121}
+            className="h-auto w-[min(100%,52rem)]"
+          />
         </a>
       </div>
 

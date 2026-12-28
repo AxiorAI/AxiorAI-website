@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
+import { withBase } from "@/lib/basePath";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -30,16 +31,15 @@ export function Nav() {
       }`}
     >
       <nav className="shell flex items-center justify-between py-4">
-        <a
-          href="#top"
-          className={`group font-sans text-2xl font-extrabold tracking-[-0.03em] md:text-[1.7rem] ${
-            onDark ? "text-paper" : "text-ink"
-          }`}
-        >
-          Axior
-          <span className="text-accent transition-colors group-hover:text-accent/80">
-            AI
-          </span>
+        <a href="#top" aria-label="AxiorAI — home" className="block transition-opacity hover:opacity-85">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={withBase("/brand/axiorai-logotype-light-2400.png")}
+            alt="AxiorAI"
+            width={2400}
+            height={526}
+            className="h-6 w-auto md:h-7"
+          />
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">

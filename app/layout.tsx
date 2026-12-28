@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Archivo, JetBrains_Mono } from "next/font/google";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { withBase } from "@/lib/basePath";
 import "./globals.css";
 
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "AxiorAI",
   },
   icons: {
-    icon: withBase("/favicon.svg"),
+    icon: { url: withBase("/brand/axiorai-icon-512.png"), type: "image/png", sizes: "512x512" },
   },
 };
 
@@ -56,7 +57,10 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="grain antialiased">{children}</body>
+      <body className="grain antialiased">
+        <GoogleTagManager />
+        {children}
+      </body>
     </html>
   );
 }
